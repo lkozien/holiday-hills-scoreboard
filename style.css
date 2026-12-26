@@ -149,6 +149,31 @@ body {
 .h4 { background: #d8a25e; }
 .h5 { background: #5d8a72; }
 
+.house.rank-gold { --rank-color: #d8a24a; }
+.house.rank-silver { --rank-color: #aab3bc; }
+.house.rank-bronze { --rank-color: #b87333; }
+.house.rank-gold,
+.house.rank-silver,
+.house.rank-bronze {
+  border: 3px solid var(--rank-color);
+  border-bottom: none;
+}
+.house.rank-gold::before,
+.house.rank-silver::before,
+.house.rank-bronze::before {
+  border-color: var(--rank-color);
+}
+.house.rank-gold::after {
+  content: '👑';
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  font-size: 20px;
+  line-height: 1;
+}
+
 .windows {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

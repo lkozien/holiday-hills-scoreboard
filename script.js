@@ -250,6 +250,8 @@ function recalculate() {
     totals.push(total);
   }
 
+  updateHouseRanks(totals);
+
   const maxScore = Math.max(...totals);
   const winners = totals
     .map((t, i) => ({ player: i + 1, t }))
@@ -263,6 +265,21 @@ function recalculate() {
   } else {
     banner.textContent = `Remis: Gracze ${winners.map(w => w.player).join(', ')} (${maxScore} pkt)`;
   }
+}
+
+function updateHouseRanks(totals) {
+  const houses = document.querySelectorAll('.town-row .house');
+  const medalClasses = ['rank-gold', 'rank-silver', 'rank-bronze'];
+  houses.forEach(house => house.classList.remove(...medalClasses));
+
+  if (Math.max(...totals) <= 0) return;
+
+  totals.forEach((score, player) => {
+    const place = totals.filter(otherScore => otherScore > score).length + 1;
+    if (place <= medalClasses.length) {
+      houses[player].classList.add(medalClasses[place - 1]);
+    }
+  });
 }
 
 function clearSheet() {
