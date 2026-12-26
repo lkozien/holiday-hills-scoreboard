@@ -1,0 +1,328 @@
+:root {
+  --bg-outer: #7c664e;
+  --paper: #f7f4ef;
+  --sky-top: #9bc3d4;
+  --sky-bot: #d8ecf2;
+  --slot-bg: #d9dde0;
+  --slot-border: #c5ccd1;
+  --ink: #2b2d30;
+  --red: #c9463c;
+  --green: #3c6e47;
+  --gold: #d8a24a;
+  --dash: #7f8a92;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,0.12), transparent 45%),
+    linear-gradient(145deg, #8b7359, #67533e);
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px 40px;
+  gap: 14px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 720px;
+  width: 100%;
+}
+
+.toolbar button {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  color: #fff;
+  background: #2f4858;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.22);
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+.toolbar button:active { transform: translateY(2px); }
+.toolbar button.secondary { background: var(--red); }
+.toolbar button.sample { background: var(--green); }
+
+.sheet {
+  width: 100%;
+  max-width: 720px;
+  background: var(--paper);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(0,0,0,0.38);
+  border: 1px solid rgba(255,255,255,0.45);
+}
+
+/* Header / Sky & Houses */
+.header {
+  position: relative;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 78%, #eef4f6 78%, #eef4f6 100%);
+  padding: 14px 16px 0;
+  text-align: center;
+}
+
+.title-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  font-family: 'Fredoka', cursive;
+  font-size: clamp(32px, 6.2vw, 54px);
+  line-height: 0.95;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  text-shadow: 0 3px 0 rgba(255,255,255,0.75);
+}
+.title .holiday { color: #3c694b; }
+.title .hills { color: #b9483f; }
+
+.subtitle {
+  margin-top: 2px;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: #2b3a42;
+  background: rgba(255,255,255,0.7);
+  padding: 1px 10px;
+  border-radius: 999px;
+}
+
+.town-row {
+  display: grid;
+  grid-template-columns: 112px repeat(5, 1fr);
+  align-items: end;
+  margin-top: 6px;
+  padding-right: 10px;
+}
+
+.tree-left {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 2px;
+}
+
+.house {
+  margin: 0 4px;
+  border-radius: 6px 6px 0 0;
+  padding: 6px 6px 4px;
+  position: relative;
+  border: 2px solid #2b2d30;
+  border-bottom: none;
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.house::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: -4px;
+  right: -4px;
+  height: 13px;
+  background: #fff;
+  border-radius: 8px 8px 2px 2px;
+  border: 2px solid #2b2d30;
+}
+.h1 { background: #6b8cae; }
+.h2 { background: #d48c6a; }
+.h3 { background: #c9645b; }
+.h4 { background: #d8a25e; }
+.h5 { background: #5d8a72; }
+
+.windows {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin-top: 4px;
+}
+.windows span {
+  height: 8px;
+  background: #f9e29c;
+  border: 1px solid #2b2d30;
+  border-radius: 1px;
+}
+.door {
+  width: 12px;
+  height: 14px;
+  background: #6c4632;
+  border: 1.5px solid #2b2d30;
+  margin: 0 auto;
+  border-radius: 2px 2px 0 0;
+}
+
+/* Grid */
+.grid-wrap {
+  padding: 6px 10px 16px;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 112px repeat(5, 1fr);
+  position: relative;
+  padding: 5px 0;
+}
+
+.section + .section {
+  border-top: 2px dashed var(--dash);
+}
+
+.label-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  text-align: center;
+  gap: 3px;
+}
+
+.label-text {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #2f353a;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.icon-svg {
+  width: 34px;
+  height: 34px;
+}
+
+.player-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 4px;
+  position: relative;
+}
+
+.player-col + .player-col::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  border-left: 1.5px dashed rgba(127,138,146,0.55);
+}
+
+.slot {
+  width: 100%;
+  height: 34px;
+  background: var(--slot-bg);
+  border: 1px solid var(--slot-border);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.slot.small {
+  height: 25px;
+}
+
+.slot.total-slot {
+  height: 44px;
+  background: #cfd5da;
+  border-width: 1.5px;
+}
+
+.pair-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+
+input.score {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 25px;
+  font-weight: 700;
+  color: #222938;
+  outline: none;
+  padding: 0;
+  -moz-appearance: textfield;
+}
+input.score::-webkit-outer-spin-button,
+input.score::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input.score.compact {
+  font-size: 20px;
+}
+input.score:focus {
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 2px #4c86a8;
+}
+
+.auto-sum {
+  font-family: 'Caveat', cursive;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1f2b3a;
+  user-select: none;
+}
+
+.total-badge {
+  background: var(--red);
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  padding: 6px 12px;
+  border-radius: 4px 12px 12px 4px;
+  position: relative;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+}
+
+.total-value {
+  font-family: 'Caveat', cursive;
+  font-size: 31px;
+  font-weight: 700;
+  color: #8f1d18;
+}
+
+.winner-banner {
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #2b3a42;
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .toolbar { display: none; }
+  .sheet { box-shadow: none; border: none; max-width: 100%; }
+}
