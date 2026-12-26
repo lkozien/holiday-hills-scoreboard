@@ -209,6 +209,11 @@ body {
   height: 34px;
 }
 
+.tree-icon {
+  width: 40px;
+  height: 40px;
+}
+
 .player-col {
   display: flex;
   flex-direction: column;

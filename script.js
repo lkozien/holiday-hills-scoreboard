@@ -1,26 +1,31 @@
 const PLAYERS = 5;
 
 
-const treeIcon = (type) => `
-  <svg class="icon-svg" viewBox="0 0 40 40">
-    <polygon points="20,4 9,19 15,19 7,31 33,31 25,19 31,19"
-      fill="${type === 'full' ? '#3c6e47' : '#d5dfd8'}" stroke="#2b2d30" stroke-width="2"/>
-    <rect x="17" y="31" width="6" height="6" fill="#6c4632" stroke="#2b2d30" stroke-width="1.8"/>
-    ${type === 'festive' ? `
-      <circle cx="18" cy="12" r="2.2" fill="#c9463c" stroke="#2b2d30" stroke-width="0.8"/>
-      <circle cx="24" cy="19" r="2.2" fill="#d8a24a" stroke="#2b2d30" stroke-width="0.8"/>
-      <circle cx="15" cy="25" r="2.2" fill="#4c86a8" stroke="#2b2d30" stroke-width="0.8"/>
-      <circle cx="27" cy="27" r="2.2" fill="#f7f4ef" stroke="#2b2d30" stroke-width="0.8"/>
-    ` : ''}
-    ${type === 'full' ? `
-      <g stroke="#2b2d30" stroke-width="1">
-        <rect x="5" y="33" width="11" height="6" rx="1" fill="#c9463c"/>
-        <path d="M10.5 33v6M8 33c-2-2 0-3 2.5 0 2.5-3 4.5-1 2.5 0" fill="none"/>
-        <rect x="24" y="33" width="11" height="6" rx="1" fill="#d8a24a"/>
-        <path d="M29.5 33v6M27 33c-2-2 0-3 2.5 0 2.5-3 4.5-1 2.5 0" fill="none"/>
-      </g>
-    ` : ''}
-  </svg>`;
+const treeIcon = (type) => {
+  const ornaments = type === 'festive' ? `
+    <g stroke="#2b2d30" stroke-width="0.8">
+      <circle cx="18" cy="12" r="3" fill="#c9463c"/>
+      <circle cx="24" cy="19" r="3" fill="#d8a24a"/>
+      <circle cx="15" cy="25" r="3" fill="#4c86a8"/>
+      <circle cx="27" cy="27" r="3" fill="#f7f4ef"/>
+    </g>` : '';
+  const gifts = type === 'full' ? `
+    <g stroke="#2b2d30" stroke-width="1">
+      <rect x="4" y="32" width="13" height="8" rx="1" fill="#c9463c"/>
+      <path d="M10.5 32v8M8 32c-2-2 0-3 2.5 0 2.5-3 4.5-1 2.5 0" fill="none"/>
+      <rect x="23" y="32" width="13" height="8" rx="1" fill="#d8a24a"/>
+      <path d="M29.5 32v8M27 32c-2-2 0-3 2.5 0 2.5-3 4.5-1 2.5 0" fill="none"/>
+    </g>` : '';
+
+  return `
+    <svg class="icon-svg tree-icon" viewBox="0 0 40 40">
+      <polygon points="20,4 9,19 15,19 7,31 33,31 25,19 31,19"
+        fill="${type === 'full' ? '#3c6e47' : '#d5dfd8'}" stroke="#2b2d30" stroke-width="2"/>
+      <rect x="17" y="31" width="6" height="6" fill="#6c4632" stroke="#2b2d30" stroke-width="1.8"/>
+      ${ornaments}
+      ${gifts}
+    </svg>`;
+};
 
 const presentsIcon = () => `
   <svg class="icon-svg" viewBox="0 0 40 40">
@@ -262,15 +267,11 @@ function saveToStorage() {
 
 function loadFromStorage() {
   const raw = localStorage.getItem('holiday_hills_scores');
-  if (!raw) return false;
+  if (!raw) return;
   const data = JSON.parse(raw);
   Object.entries(data).forEach(([id, v]) => setVal(id, v));
-  return true;
 }
 
 buildGrid();
-if (!loadFromStorage()) {
-  loadSample();
-} else {
-  recalculate();
-}
+loadFromStorage();
+recalculate();
