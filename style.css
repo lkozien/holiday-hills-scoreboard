@@ -109,7 +109,7 @@ body {
   grid-template-columns: 112px repeat(5, 1fr);
   align-items: end;
   margin-top: 6px;
-  padding-right: 10px;
+  margin-inline: -6px;
 }
 
 .tree-left {
