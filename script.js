@@ -269,15 +269,19 @@ function recalculate() {
 
 function updateHouseRanks(totals) {
   const houses = document.querySelectorAll('.town-row .house');
+  const totalSlots = document.querySelectorAll('.total-slot');
   const medalClasses = ['rank-gold', 'rank-silver', 'rank-bronze'];
   houses.forEach(house => house.classList.remove(...medalClasses));
+  totalSlots.forEach(slot => slot.classList.remove(...medalClasses));
 
   if (Math.max(...totals) <= 0) return;
 
   totals.forEach((score, player) => {
     const place = totals.filter(otherScore => otherScore > score).length + 1;
     if (place <= medalClasses.length) {
-      houses[player].classList.add(medalClasses[place - 1]);
+      const medalClass = medalClasses[place - 1];
+      houses[player].classList.add(medalClass);
+      totalSlots[player].classList.add(medalClass);
     }
   });
 }
