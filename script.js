@@ -1,6 +1,62 @@
 const PLAYERS = 5;
 const FESTIVE_MULTIPLIER = 8;
 const FULL_MULTIPLIER = 10;
+const translations = {
+  pl: {
+    documentTitle: 'Holiday Hills — Arkusz wyników',
+    save: 'Zapisz',
+    clear: 'Wyczyść arkusz',
+    print: 'Drukuj',
+    languageSelector: 'Wybór języka',
+    scorecard: 'ARKUSZ WYNIKÓW',
+    festive: 'Ozdoby',
+    full: 'Prezenty',
+    dicePresents: 'Kości i prezenty',
+    objectiveCards: 'Karty celów',
+    bonus: 'Bonus',
+    total: 'SUMA',
+    noWinner: 'Wpisz wyniki, aby obliczyć zwycięzcę.',
+    winner: 'Prowadzi / wygrywa Gracz {player} ({score} pkt)',
+    tie: 'Remis: Gracze {players} ({score} pkt)'
+  },
+  en: {
+    documentTitle: 'Holiday Hills — Scorecard',
+    save: 'Save',
+    clear: 'Clear sheet',
+    print: 'Print',
+    languageSelector: 'Language selection',
+    scorecard: 'SCORECARD',
+    festive: 'Festive',
+    full: 'Full',
+    dicePresents: 'Dice Presents',
+    objectiveCards: 'Objective Cards',
+    bonus: 'Bonus',
+    total: 'TOTAL',
+    noWinner: 'Enter scores to find the winner.',
+    winner: 'Player {player} is leading / wins ({score} pts)',
+    tie: 'Tie: Players {players} ({score} pts)'
+  }
+};
+let currentLanguage = 'pl';
+const languageButtons = document.querySelectorAll('.language-button');
+
+function translate(key, values = {}) {
+  return translations[currentLanguage][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+}
+
+function applyLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang = language;
+  document.querySelectorAll('[data-i18n]').forEach(element => {
+    element.textContent = translate(element.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
+    element.setAttribute('aria-label', translate(element.dataset.i18nAriaLabel));
+  });
+  languageButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.language === language));
+  });
+}
 
 
 const treeIcon = (type) => {
@@ -74,7 +130,7 @@ function buildGrid() {
   // 1. FESTIVE
   const festiveSec = document.createElement('div');
   festiveSec.className = 'section';
-  festiveSec.innerHTML = `<div class="label-col"><span class="label-text">Festive</span>${treeIcon('festive')}</div>`;
+  festiveSec.innerHTML = `<div class="label-col"><span class="label-text" data-i18n="festive">Ozdoby</span>${treeIcon('festive')}</div>`;
   for (let p = 0; p < PLAYERS; p++) {
     const col = document.createElement('div');
     col.className = 'player-col';
@@ -90,7 +146,7 @@ function buildGrid() {
   // 2. FULL
   const fullSec = document.createElement('div');
   fullSec.className = 'section';
-  fullSec.innerHTML = `<div class="label-col"><span class="label-text">Full</span>${treeIcon('full')}</div>`;
+  fullSec.innerHTML = `<div class="label-col"><span class="label-text" data-i18n="full">Prezenty</span>${treeIcon('full')}</div>`;
   for (let p = 0; p < PLAYERS; p++) {
     const col = document.createElement('div');
     col.className = 'player-col';
@@ -106,7 +162,7 @@ function buildGrid() {
   // 3. DICE PRESENTS
   const diceSec = document.createElement('div');
   diceSec.className = 'section';
-  diceSec.innerHTML = `<div class="label-col"><span class="label-text">Dice<br>Presents</span>${presentsIcon()}</div>`;
+  diceSec.innerHTML = `<div class="label-col"><span class="label-text" data-i18n="dicePresents">Kości i prezenty</span>${presentsIcon()}</div>`;
   for (let p = 0; p < PLAYERS; p++) {
     const col = document.createElement('div');
     col.className = 'player-col';
@@ -147,7 +203,7 @@ function buildGrid() {
   // 4. OBJECTIVE CARDS
   const objSec = document.createElement('div');
   objSec.className = 'section';
-  objSec.innerHTML = `<div class="label-col"><span class="label-text">Objective<br>Cards</span>${cardIcon()}</div>`;
+  objSec.innerHTML = `<div class="label-col"><span class="label-text" data-i18n="objectiveCards">Karty celów</span>${cardIcon()}</div>`;
   for (let p = 0; p < PLAYERS; p++) {
     const col = document.createElement('div');
     col.className = 'player-col';
@@ -178,7 +234,7 @@ function buildGrid() {
   // 5. BONUS
   const bonusSec = document.createElement('div');
   bonusSec.className = 'section';
-  bonusSec.innerHTML = `<div class="label-col"><span class="label-text">Bonus</span>${trophyIcon()}</div>`;
+  bonusSec.innerHTML = `<div class="label-col"><span class="label-text" data-i18n="bonus">Bonus</span>${trophyIcon()}</div>`;
   for (let p = 0; p < PLAYERS; p++) {
     const col = document.createElement('div');
     col.className = 'player-col';
@@ -198,7 +254,7 @@ function buildGrid() {
   // 6. TOTAL
   const totalSec = document.createElement('div');
   totalSec.className = 'section';
-  totalSec.innerHTML = `<div class="label-col"><div class="total-badge">TOTAL</div></div>`;
+  totalSec.innerHTML = `<div class="label-col"><div class="total-badge" data-i18n="total">SUMA</div></div>`;
   for (let p = 0; p < PLAYERS; p++) {
     const col = document.createElement('div');
     col.className = 'player-col';
@@ -259,11 +315,11 @@ function recalculate() {
 
   const banner = document.getElementById('winnerBanner');
   if (!winners.length) {
-    banner.textContent = 'Wpisz wyniki, aby obliczyć zwycięzcę.';
+    banner.textContent = translate('noWinner');
   } else if (winners.length === 1) {
-    banner.textContent = `Prowadzi / wygrywa Gracz ${winners[0].player} (${maxScore} pkt)`;
+    banner.textContent = translate('winner', { player: winners[0].player, score: maxScore });
   } else {
-    banner.textContent = `Remis: Gracze ${winners.map(w => w.player).join(', ')} (${maxScore} pkt)`;
+    banner.textContent = translate('tie', { players: winners.map(w => w.player).join(', '), score: maxScore });
   }
 }
 
@@ -307,6 +363,17 @@ function loadFromStorage() {
   Object.entries(data).forEach(([id, v]) => setVal(id, v));
 }
 
+languageButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const language = button.dataset.language;
+    if (language !== currentLanguage) {
+      applyLanguage(language);
+      recalculate();
+    }
+  });
+});
+
 buildGrid();
+applyLanguage(currentLanguage);
 loadFromStorage();
 recalculate();
