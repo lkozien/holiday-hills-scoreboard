@@ -1,11 +1,25 @@
 const PLAYERS = 5;
 
 
-const treeIcon = (filled) => `
+const treeIcon = (type) => `
   <svg class="icon-svg" viewBox="0 0 40 40">
     <polygon points="20,4 9,19 15,19 7,31 33,31 25,19 31,19"
-      fill="${filled ? '#3c6e47' : '#d5dfd8'}" stroke="#2b2d30" stroke-width="2"/>
+      fill="${type === 'full' ? '#3c6e47' : '#d5dfd8'}" stroke="#2b2d30" stroke-width="2"/>
     <rect x="17" y="31" width="6" height="6" fill="#6c4632" stroke="#2b2d30" stroke-width="1.8"/>
+    ${type === 'festive' ? `
+      <circle cx="18" cy="12" r="2.2" fill="#c9463c" stroke="#2b2d30" stroke-width="0.8"/>
+      <circle cx="24" cy="19" r="2.2" fill="#d8a24a" stroke="#2b2d30" stroke-width="0.8"/>
+      <circle cx="15" cy="25" r="2.2" fill="#4c86a8" stroke="#2b2d30" stroke-width="0.8"/>
+      <circle cx="27" cy="27" r="2.2" fill="#f7f4ef" stroke="#2b2d30" stroke-width="0.8"/>
+    ` : ''}
+    ${type === 'full' ? `
+      <g stroke="#2b2d30" stroke-width="1">
+        <rect x="5" y="33" width="11" height="6" rx="1" fill="#c9463c"/>
+        <path d="M10.5 33v6M8 33c-2-2 0-3 2.5 0 2.5-3 4.5-1 2.5 0" fill="none"/>
+        <rect x="24" y="33" width="11" height="6" rx="1" fill="#d8a24a"/>
+        <path d="M29.5 33v6M27 33c-2-2 0-3 2.5 0 2.5-3 4.5-1 2.5 0" fill="none"/>
+      </g>
+    ` : ''}
   </svg>`;
 
 const presentsIcon = () => `
@@ -45,7 +59,7 @@ function buildGrid() {
   // 1. FESTIVE
   const festiveSec = document.createElement('div');
   festiveSec.className = 'section';
-  festiveSec.innerHTML = `<div class="label-col"><span class="label-text">Festive</span>${treeIcon(false)}</div>`;
+  festiveSec.innerHTML = `<div class="label-col"><span class="label-text">Festive</span>${treeIcon('festive')}</div>`;
   for (let p = 0; p < PLAYERS; p++) {
     const col = document.createElement('div');
     col.className = 'player-col';
@@ -60,7 +74,7 @@ function buildGrid() {
   // 2. FULL
   const fullSec = document.createElement('div');
   fullSec.className = 'section';
-  fullSec.innerHTML = `<div class="label-col"><span class="label-text">Full</span>${treeIcon(true)}</div>`;
+  fullSec.innerHTML = `<div class="label-col"><span class="label-text">Full</span>${treeIcon('full')}</div>`;
   for (let p = 0; p < PLAYERS; p++) {
     const col = document.createElement('div');
     col.className = 'player-col';
