@@ -299,6 +299,15 @@ input.score:focus {
   user-select: none;
 }
 
+.multiplier-value {
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2b3a;
+  line-height: 1;
+  user-select: none;
+}
+
 .total-badge {
   background: var(--red);
   color: #fff;

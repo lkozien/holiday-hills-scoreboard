@@ -1,4 +1,6 @@
 const PLAYERS = 5;
+const FESTIVE_MULTIPLIER = 8;
+const FULL_MULTIPLIER = 10;
 
 
 const treeIcon = (type) => {
@@ -57,6 +59,14 @@ function makeInput(id, compact = false) {
   return inp;
 }
 
+function makeMultiplierValue(id, multiplier) {
+  const value = document.createElement('span');
+  value.className = 'multiplier-value';
+  value.id = id;
+  value.textContent = `×${multiplier}: 0`;
+  return value;
+}
+
 function buildGrid() {
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
@@ -72,6 +82,7 @@ function buildGrid() {
     slot.className = 'slot';
     slot.appendChild(makeInput(`festive-${p}`));
     col.appendChild(slot);
+    col.appendChild(makeMultiplierValue(`festive-value-${p}`, FESTIVE_MULTIPLIER));
     festiveSec.appendChild(col);
   }
   grid.appendChild(festiveSec);
@@ -87,6 +98,7 @@ function buildGrid() {
     slot.className = 'slot';
     slot.appendChild(makeInput(`full-${p}`));
     col.appendChild(slot);
+    col.appendChild(makeMultiplierValue(`full-value-${p}`, FULL_MULTIPLIER));
     fullSec.appendChild(col);
   }
   grid.appendChild(fullSec);
@@ -215,8 +227,10 @@ function recalculate() {
   const totals = [];
 
   for (let p = 0; p < PLAYERS; p++) {
-    const festive = val(`festive-${p}`);
-    const full = val(`full-${p}`);
+    const festive = val(`festive-${p}`) * FESTIVE_MULTIPLIER;
+    const full = val(`full-${p}`) * FULL_MULTIPLIER;
+    document.getElementById(`festive-value-${p}`).textContent = `×${FESTIVE_MULTIPLIER}: ${festive}`;
+    document.getElementById(`full-value-${p}`).textContent = `×${FULL_MULTIPLIER}: ${full}`;
 
     let dice = val(`dice-pair-${p}-0`) + val(`dice-pair-${p}-1`);
     for (let r = 0; r < 6; r++) {
