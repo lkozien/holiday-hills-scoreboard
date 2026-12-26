@@ -341,7 +341,6 @@
 <body>
 
   <div class="toolbar">
-    <button class="sample" onclick="loadSample()">Wczytaj przykład ze zdjęcia</button>
     <button onclick="saveToStorage()">Zapisz</button>
     <button class="secondary" onclick="clearSheet()">Wyczyść arkusz</button>
     <button onclick="window.print()">Drukuj</button>
@@ -637,53 +636,6 @@
       } else {
         banner.textContent = `Remis: Gracze ${winners.map(w => w.player).join(', ')} (${maxScore} pkt)`;
       }
-    }
-
-    function loadSample() {
-      for (let p = 0; p < PLAYERS; p++) {
-        setVal(`festive-${p}`, SAMPLE.festive[p]);
-        setVal(`full-${p}`, SAMPLE.full[p]);
-        setVal(`dice-pair-${p}-0`, SAMPLE.dicePairs[p][0]);
-        setVal(`dice-pair-${p}-1`, SAMPLE.dicePairs[p][1]);
-        setVal(`bonus-${p}-0`, SAMPLE.bonus[p][0]);
-        setVal(`bonus-${p}-1`, SAMPLE.bonus[p][1]);
-      }
-
-      // Odwzorowanie kolumn z fotografii dla Dice Presents i Objective Cards
-      const diceCols = [
-        [6, 6, 6, 5, 3, null],
-        [4, 5, 6, 6, 5, null],
-        [1, 4, 6, 5, 5, null],
-        [6, 5, 5, 5, 5, null],
-        [2, 2, 5, 3, 3, null],
-        [4, null, null, null, null, null]
-      ];
-      for (let r = 0; r < 6; r++) {
-        setVal(`dice-r${r}-0-a`, diceCols[r][0]);
-        setVal(`dice-r${r}-1-a`, diceCols[r][1]);
-        setVal(`dice-r${r}-2-a`, diceCols[r][2]);
-        setVal(`dice-r${r}-3-a`, diceCols[r][3]);
-        setVal(`dice-r${r}-4-a`, diceCols[r][4]);
-      }
-
-      const objCols = [
-        [10, 8, 11], [10, 10, 8],
-        [14, 10, 10], [11, 7, 10],
-        [10, 8, 8], [7, 10, 11],
-        [10, 8, 10], [10, 11, 8]
-      ];
-      for (let r = 0; r < 3; r++) {
-        setVal(`obj-r${r}-0-a`, objCols[0][r]);
-        setVal(`obj-r${r}-0-b`, objCols[1][r]);
-        setVal(`obj-r${r}-1-a`, objCols[2][r]);
-        setVal(`obj-r${r}-1-b`, objCols[3][r]);
-        setVal(`obj-r${r}-2-a`, objCols[4][r]);
-        setVal(`obj-r${r}-2-b`, objCols[5][r]);
-        setVal(`obj-r${r}-3-a`, objCols[6][r]);
-        setVal(`obj-r${r}-3-b`, objCols[7][r]);
-      }
-
-      recalculate();
     }
 
     function clearSheet() {
